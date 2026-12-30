@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/check-links.py
+      - run: scripts/copy-postgres.sh --check
+
+  sqlserver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        version: [2022-latest, 2025-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/test-sqlserver.sh ${{ matrix.version }}
