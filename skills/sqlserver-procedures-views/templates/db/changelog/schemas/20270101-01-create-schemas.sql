@@ -12,6 +12,8 @@ exec (N'create schema shop_app authorization dbo');
 -- not ask about rights to them. So the service can use a table through a procedure, and not directly.
 create role shop_service authorization dbo;
 grant select, execute on schema::shop_app to shop_service;
+-- The API is made from the catalog, and defaults of parameters are only in the text of a procedure.
+grant view definition on schema::shop_app to shop_service;
 alter role shop_service add member shop_api;
 
 -- Nobody can sign in as this user. Triggers of history run as it, so that a policy does not hide rows from them.
@@ -19,7 +21,7 @@ create user history_writer without login;
 
 --rollback drop user history_writer;
 --rollback alter role shop_service drop member shop_api;
---rollback revoke select, execute on schema::shop_app from shop_service;
+--rollback revoke select, execute, view definition on schema::shop_app from shop_service;
 --rollback drop role shop_service;
 --rollback drop schema shop_app;
 --rollback drop schema shop;

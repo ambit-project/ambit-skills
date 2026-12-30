@@ -51,4 +51,11 @@ wait "$first"
 grep -q 'Msg 51901' <<<"$second" || { echo "Both have shipped it: $second"; exit 1; }
 echo "two people: ok"
 
+# The API, in the image of the SDK, so that .NET is not needed here.
+connection="Server=db;Database=shop;Password=$password;TrustServerCertificate=true;User Id"
+docker run --rm --network "$name" -v "$PWD/api:/source:ro" \
+    -e ConnectionStrings__Shop="$connection=shop_api" -e ConnectionStrings__Admin="$connection=sa" \
+    mcr.microsoft.com/dotnet/sdk:10.0 \
+    sh -c 'cp -r /source /work && cd /work && rm -rf */bin */obj && dotnet run --project Shop.Api.Tests'
+
 echo "All is well on $image"

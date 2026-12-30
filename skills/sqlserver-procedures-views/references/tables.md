@@ -44,3 +44,13 @@ An index with `where` works only when `quoted_identifier` is on. Liquibase has i
 
 In a new file: add the column with a default or as null, correct old rows, then `alter column … not null`. SQL Server checks the whole batch
 before it runs, so a statement that uses a column added above it needs `exec (N'…')`.
+
+**A view remembers the types of its columns.** After `alter column` it still says the old ones, and an API made from the catalog believes it. In the same file, for
+each view and function that shows the column:
+
+```sql
+-- In a new database the view is not there yet.
+if object_id(N'shop_app.orders') is not null exec sp_refreshview N'shop_app.orders';
+```
+
+For an inline function it is `sp_refreshsqlmodule`.

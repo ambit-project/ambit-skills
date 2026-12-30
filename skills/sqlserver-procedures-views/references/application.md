@@ -1,7 +1,7 @@
 # Calling it from an application
 
-This skill does not bring a generator of an API. The one in [Ambit Studio](https://github.com/ambit-project/ambit.studio.app) reads the catalog of
-PostgreSQL only. With SQL Server the endpoints are written by hand, and they stay thin: one endpoint, one procedure.
+In ASP.NET Core the endpoints can be made from the database: [api-from-catalog.md](api-from-catalog.md). It already does all that is below. Read this for
+an application in another language, or for the code that you still write by hand. There endpoints stay thin: one endpoint, one procedure.
 
 ## The person
 
@@ -18,7 +18,7 @@ exec sp_set_session_context @key = N'actor_id', @value = @actor_id, @read_only =
 ## Procedures
 
 - Call with a type of a stored procedure and with names of parameters.
-- `row_version` is 8 bytes. In JSON send it as a text, base64 or hexadecimal, because a number of 64 bits loses digits in JavaScript.
+- `row_version` is 8 bytes. In JSON send it as a text in base64, because a number of 64 bits loses digits in JavaScript.
 - Do not add a second transaction for one procedure. When two procedures have to succeed together, write a third one that calls them.
 
 ## Errors
@@ -31,7 +31,7 @@ exec sp_set_session_context @key = N'actor_id', @value = @actor_id, @read_only =
 | `51900`–`51999` | 409 | yes |
 | `2601`, `2627` a unique index | 409 | no, a general one |
 | `547` a `check` or a foreign key | 400 | no, a general one |
-| `1205` a deadlock | 503, may be tried again | no |
+| `1205` a deadlock, `-2` a timeout | 503, may be tried again | no |
 | others, also `50001` and `229` | 500 | no |
 
 Texts of SQL Server have names of tables and values, so they go only to the log.

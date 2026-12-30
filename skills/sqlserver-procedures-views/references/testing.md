@@ -34,6 +34,11 @@ The `throw 60002` is for when the procedure did not refuse. The number is differ
 Two connections. The first begins a transaction, calls the procedure and waits a few seconds. The second calls it in the meantime, and has to
 get `51901` after the first commits.
 
+## The API
+
+When it is made from the catalog, test what SQL cannot show: the list of public operations, a default, a refusal as a status, and two people one after another on
+the same connections. Pattern: [`Shop.Api.Tests`](../templates/api/Shop.Api.Tests/OrdersTests.cs).
+
 ## Migrations
 
 Run them twice. The second time Liquibase has to say `Run: 0`.

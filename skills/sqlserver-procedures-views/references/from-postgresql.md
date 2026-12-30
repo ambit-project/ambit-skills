@@ -17,5 +17,7 @@ The [other skill](https://github.com/ambit-project/ambit-skills/blob/main/skills
 | overlapping periods | `exclude using gist` | `updlock, holdlock` in the procedure |
 | null in a unique index | many | one |
 | size of letters | matters | usually does not |
+| types of a view after a change of the table | the change is refused until the view is dropped | the view keeps the old ones until `sp_refreshview` |
+| the API from the catalog | also pages after a cursor, and searching by a comment on a column | pages by number, and a function for searching |
 | new parameters of a procedure | a second procedure appears | the procedure changes |
 | a function with a parameter | `language sql stable` | an inline function |

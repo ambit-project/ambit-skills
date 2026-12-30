@@ -14,6 +14,7 @@
 | [`orders_by_month`](db/changelog/shop/functions/shop_app.orders_by_month.sql) | a report in one query |
 | [`orders_log`](db/changelog/shop/triggers/shop.orders_log.sql) | the history, also of rows that go to somebody else |
 | [`tests`](tests) | each refusal, with the account of the application |
+| [`api`](api) | the HTTP API made from `shop_app`: the library, a service and its tests |
 
-Copy `db/` and `setup.sql`, then rename `shop`, `order`, the ids after `--changeset`, and the dates in the names of files.
+Copy `db/` and `setup.sql`, and `api/` when the application is in .NET. Leave `App.SqlContract` as it is. Then rename `shop`, `order`, the ids after `--changeset`, and the dates in the names of files.
 `auth.user_permissions` is only here so that the templates work alone. A real system has accounts and roles.

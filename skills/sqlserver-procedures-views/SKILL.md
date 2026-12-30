@@ -1,6 +1,6 @@
 ---
 name: sqlserver-procedures-views
-description: How to write tables, procedures, views and functions when the rules live in SQL Server and the application only calls them. Use for every change of a schema kept in Liquibase, for a new operation, list, report or column, for row-level security, for a history of changes, and for an error number 51xxx.
+description: How to write tables, procedures, views and functions when the rules live in SQL Server and the application only calls them. Use for every change of a schema kept in Liquibase, for a new operation, list, report or column, for row-level security, for a history of changes, for an HTTP API made from the database, and for an error number 51xxx.
 ---
 
 # Procedures and views in SQL Server
@@ -19,7 +19,8 @@ Read more only when you need it:
 | write a procedure or a refusal | [procedures.md](references/procedures.md) |
 | write a list, a search, a report | [views-and-functions.md](references/views-and-functions.md) |
 | touch rights, policies or the history | [rights-and-rows.md](references/rights-and-rows.md) |
-| call the database from an application | [application.md](references/application.md) |
+| make the HTTP API from the database, or change what is public | [api-from-catalog.md](references/api-from-catalog.md) |
+| call the database from code written by hand | [application.md](references/application.md) |
 | add or delete a file of the changelog | [liquibase.md](references/liquibase.md) |
 | write a test | [testing.md](references/testing.md) |
 | know the PostgreSQL version of this skill | [from-postgresql.md](references/from-postgresql.md) |
@@ -95,7 +96,7 @@ Read more only when you need it:
 ## Before you finish
 
 - [ ] No dated file that has run somewhere else is different.
-- [ ] Nothing in `shop_app` that the application should not call.
+- [ ] Nothing in `shop_app` that the application should not call. With the API from the catalog, all of it is public.
 - [ ] The procedure asks for a permission, locks, checks the version, and refuses with a number from the right group.
 - [ ] The history knows the new column, or it is a secret and is left out on purpose.
 - [ ] There is a test for each refusal, not only for success.

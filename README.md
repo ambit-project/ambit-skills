@@ -6,10 +6,10 @@ procedure, a read is a view.** The application calls them and has no right to an
 | Skill | For | Where its examples come from |
 |---|---|---|
 | [`postgres-procedures-views`](skills/postgres-procedures-views/SKILL.md) | PostgreSQL 18 | [Ambit Studio](https://github.com/ambit-project/ambit.studio.app), a small CRM. It also makes its HTTP API from the views and procedures |
-| [`sqlserver-procedures-views`](skills/sqlserver-procedures-views/SKILL.md) | SQL Server 2022 and 2025 | its own templates. Without a generator of an API |
+| [`sqlserver-procedures-views`](skills/sqlserver-procedures-views/SKILL.md) | SQL Server 2022 and 2025 | its own templates, with a library that makes the HTTP API in ASP.NET Core |
 
 Both have rules with a reason for each, details that are read only when needed, and a small area `shop` to copy: a table where a person sees only their
-own rows, procedures with refusals, a view, the history of changes and tests.
+own rows, procedures with refusals, a view, the history of changes and tests. An HTTP API is made from it, without endpoints written by hand.
 
 ## Install
 

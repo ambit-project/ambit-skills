@@ -3,7 +3,7 @@
 ## Rights
 
 [`create-schemas`](../templates/db/changelog/schemas/20270101-01-create-schemas.sql) gives the role `shop_service` `select` and `execute` on the schema
-`shop_app`. There are no other grants, also not for a new object.
+`shop_app`, and `view definition`, which the API needs to see defaults of parameters. There are no other grants, also not for a new object.
 
 A procedure can use tables that its caller cannot, because all the schemas have the same owner. This is called an ownership chain. It breaks:
 
