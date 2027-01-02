@@ -44,9 +44,28 @@ Pattern with a phrase: [`crm_app.companies_search`](https://github.com/ambit-pro
 - **Filters that may be null** need `set plan_cache_mode = force_custom_plan`. Then the plan is made for the given values, and the missing
   filters disappear from
   it: [`crm_app.leads_count`](https://github.com/ambit-project/ambit.studio.app/blob/main/db/changelog/crm/functions/leads/crm_app.leads_count.sql).
+- **A policy hides from the planner how few rows a person has.** On a large table give it the owner as a filter as well, as `leads_count` does and
+  as the front end does for the list. The policy stays.
 - A count has the same filters as its list. A test compares them, `TheListAndItsCountFindTheSame`. Add a new filter to both.
 - **Views are made after functions.** A `language sql` function is checked when it is created, so on an empty database it cannot use a
   view of its own area. Read the tables.
+
+## The description
+
+The rules are [the same as for a procedure](procedures.md#the-description). Here say:
+
+- **A view:** whose rows come back, the values of each code, what an empty field means, by what to filter, and what must not be added
+  together, such as different currencies.
+- **A function:** which question it answers, what happens without a parameter, whether the last day is included, and whose data it counts.
+
+```sql
+-- Bad.
+comment on view crm_app.lead_stage_history is 'View with the history of stages.';
+
+-- Good.
+comment on view crm_app.lead_stage_history is 'How the leads that the person may see went through their stages, one row for each step.
+    Filter by leadId. fromStage is empty in the first step, when the lead was added.';
+```
 
 ## Days and time zones
 
