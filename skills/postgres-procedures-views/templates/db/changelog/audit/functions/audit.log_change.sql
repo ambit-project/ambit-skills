@@ -32,11 +32,13 @@ begin
     if v_actor_id is null then
         raise exception 'No actor in this transaction.' using errcode = 'U0001';
     end if;
-    insert into audit.change_log (table_schema, table_name, row_id, before, after, actor_id, source)
+    insert into audit.change_log (table_schema, table_name, row_id, before, after, actor_id, source, names)
     values (
         tg_table_schema, tg_table_name, v_row_id, v_before, v_after, v_actor_id,
         -- Set by the service, together with the person. Without the setting it is null.
-        nullif(current_setting('app.source', true), ''));
+        nullif(current_setting('app.source', true), ''),
+        -- As they are now, because people change their names. The row itself may be a person too.
+        auth_internal.names_of(v_before, v_after, jsonb_build_object('actor', v_actor_id, 'row', v_row_id)));
     return null;
 end
 $$;
